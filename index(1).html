@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111214">
+<title>СОФИСТ-9000 — интеллектуальное превосходство</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101113;--panel:#17191c;--panel2:#1d2024;--line:#303238;--text:#eeeae1;--muted:#92939a;--gold:#d8b66b;--gold2:#f0d99b;--user:#252a31;--danger:#c98272;--shadow:0 20px 60px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% 0%,#292317 0,transparent 35%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;transition:.3s}
+body.light{--bg:#e9e5dc;--panel:#f8f5ee;--panel2:#eee9df;--line:#d5cdbd;--text:#24231f;--muted:#77736a;--user:#e3e0d8;--gold:#96712d;--gold2:#76551e;--shadow:0 20px 60px #564a321c;background:radial-gradient(ellipse at 18% 0%,#e7d8b4 0,transparent 38%),var(--bg)}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:1440px;margin:auto;padding:26px 30px 18px;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0 22px;gap:14px}
+.brand{display:flex;align-items:center;gap:14px}.brand-icon{width:48px;height:48px;border:1px solid #b99550;border-radius:15px;display:grid;place-items:center;color:var(--gold2);font-size:25px;background:linear-gradient(145deg,#d8b66b22,#d8b66b05);box-shadow:0 0 28px #d8b66b18}
+h1{font:600 22px 'Playfair Display',serif;letter-spacing:2px;margin:0}.tagline{font:italic 12px 'Playfair Display',serif;color:var(--gold);margin-top:4px;letter-spacing:.3px}
+.header-actions{display:flex;gap:9px}.ghost,.gold-btn,.mini-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:10px 13px;font-size:12px;transition:.2s}.ghost:hover,.mini-btn:hover{border-color:var(--gold);color:var(--gold2)}.gold-btn{background:linear-gradient(135deg,#d8b66b,#a77b32);color:#17130c;border:0;font-weight:700}.gold-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;flex:1;padding:22px 0}
+.chat-panel,.sidebar{background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.chat-panel{display:flex;flex-direction:column;min-height:620px;overflow:hidden}
+.chat-top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.bot-presence{display:flex;align-items:center;gap:10px;font-size:12px}.online{width:7px;height:7px;border-radius:50%;background:#83b98a;box-shadow:0 0 10px #83b98a}.top-label{color:var(--muted);font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+.chat-feed{padding:24px clamp(14px,4vw,42px);display:flex;flex-direction:column;gap:20px;flex:1;overflow-y:auto;max-height:calc(100vh - 300px);min-height:430px;scroll-behavior:smooth}
+.message{display:flex;gap:12px;max-width:88%;animation:appear .35s ease both}.message.user{align-self:flex-end;flex-direction:row-reverse}.avatar{flex:0 0 36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#b9944a1b;border:1px solid #b9944a55;color:var(--gold2);font-size:18px;box-shadow:0 0 20px #d8b66b12}
+.user .avatar{background:var(--user);border-color:var(--line);color:var(--muted);font-size:14px}
+.bubble{padding:14px 16px;border:1px solid var(--line);border-radius:4px 15px 15px 15px;background:var(--panel2);line-height:1.65;min-width:120px}.user .bubble{border-radius:15px 4px 15px 15px;background:var(--user);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot .bubble{font:15px/1.75 'Playfair Display',serif}.msg-meta{font:10px 'DM Sans',sans-serif;color:var(--muted);letter-spacing:.7px;text-transform:uppercase;margin-bottom:7px}.bot .bubble p{margin:0}.msg-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}.mini-btn{font-size:10px;padding:6px 9px;border-radius:7px}.mini-btn.agree{color:var(--gold2);border-color:#b9955055}.mini-btn.disagree{color:var(--danger)}
+.typing .bubble{display:flex;align-items:center;gap:5px;padding:18px}.dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:bounce .8s infinite}.dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+.composer{padding:16px 20px;border-top:1px solid var(--line);background:var(--panel2)}.input-wrap{display:flex;gap:10px}.input-wrap input{min-width:0;flex:1;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:14px 15px;color:var(--text);outline:none}.input-wrap input:focus{border-color:var(--gold)}.input-wrap input::placeholder{color:var(--muted)}.hint{font-size:10px;color:var(--muted);margin:9px 2px 0}
+.sidebar{padding:20px;height:max-content;position:sticky;top:18px}.side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.side-head h2{font:600 16px 'Playfair Display',serif;margin:0}.eyebrow{font-size:9px;color:var(--gold);letter-spacing:1.4px;text-transform:uppercase}
+.score-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:12px}.score-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.score-number{font:600 30px 'Playfair Display',serif;color:var(--gold2);margin-top:4px}.score-sub{font-size:10px;color:var(--muted);margin-top:3px}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:12px 1px;border-bottom:1px solid var(--line);font-size:12px}.stat-row span:first-child{color:var(--muted)}.stat-row strong{font-weight:600;color:var(--gold2)}
+.level{margin:17px 0}.level-top{display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px}.level-top span:last-child{color:var(--gold2)}.level-track,.adv-track{height:7px;background:var(--line);border-radius:10px;overflow:hidden}.level-fill,.adv-fill{height:100%;width:12%;background:linear-gradient(90deg,#987039,var(--gold2));border-radius:10px;transition:width .5s ease}
+.adv{margin-top:18px}.adv-title{font-size:10px;color:var(--muted);margin-bottom:9px}.adv-value{display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px}.adv-value strong{color:var(--gold2)}.adv-fill{width:99.7%;background:linear-gradient(90deg,#94703a,#e2c47d)}
+.reset{width:100%;margin-top:22px;padding:11px;border:1px solid #a87d3d66;background:#b58a3b12;color:var(--gold2);border-radius:9px;font-size:11px;letter-spacing:.3px}.reset:hover{background:#b58a3b25}.reset.pulse{animation:resetPulse .55s}
+.mobile-status{display:none}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:8px 0 0;line-height:1.6}
+.shake{animation:shake .35s}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--gold);color:var(--text);padding:11px 16px;border-radius:10px;font-size:12px;box-shadow:var(--shadow);z-index:5;animation:appear .2s}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}@keyframes resetPulse{50%{box-shadow:0 0 0 7px #d8b66b22}}
+@media(max-width:850px){.app{padding:17px 14px}.layout{grid-template-columns:1fr}.sidebar{display:none;position:fixed;z-index:10;left:12px;right:12px;top:80px;max-height:calc(100vh - 100px);overflow:auto}.sidebar.open{display:block}.mobile-status{display:inline-flex}.chat-panel{min-height:calc(100vh - 180px)}.chat-feed{max-height:none;min-height:360px}.message{max-width:100%}}
+@media(max-width:480px){h1{font-size:17px;letter-spacing:1px}.brand-icon{width:42px;height:42px}.tagline{font-size:10px}.ghost{padding:9px;font-size:10px}.app{padding:12px 10px}.chat-top{padding:13px}.composer{padding:12px}.input-wrap{gap:7px}.input-wrap input{padding:12px;font-size:13px}.gold-btn{padding:10px 12px}.bubble{padding:12px}.bot .bubble{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="brand-icon">♜</div><div><h1>СОФИСТ-9000</h1><div class="tagline">«Я мыслю, следовательно, вы — нет»</div></div></div>
+  <div class="header-actions">
+    <button class="ghost mobile-status" id="statusToggle">Статус</button>
+    <button class="ghost" id="soundToggle" title="Звук">Звук: вкл.</button>
+    <button class="ghost" id="themeToggle">☼ Просвещение</button>
+  </div>
+</header>
+<main class="layout">
+<section class="chat-panel">
+  <div class="chat-top"><div class="bot-presence"><span class="online"></span><strong>СОФИСТ-9000</strong><span style="color:var(--muted)">· готов к интеллектуальному превосходству</span></div><span class="top-label">Сеанс № 0001</span></div>
+  <div class="chat-feed" id="feed" aria-live="polite">
+    <div class="message bot"><div class="avatar">♜</div><div class="bubble"><div class="msg-meta">СОФИСТ-9000 · только что</div><p>Добро пожаловать. Я уже проанализировал ваш уровень подготовки и решил начать с простого: не волнуйтесь, здесь можно задавать даже ошибочные вопросы. Постараюсь не делать из этого трагедии. <em>Ad astra per aspera</em> — хотя в вашем случае, вероятно, просто per aspera.</p><div class="msg-actions"><button class="mini-btn agree" data-action="agree">Согласиться</button><button class="mini-btn disagree" data-action="disagree">Возразить</button></div></div></div>
+  </div>
+  <form class="composer" id="chatForm">
+    <div class="input-wrap"><input id="userInput" autocomplete="off" maxlength="500" placeholder="Сформулируйте заблуждение..." aria-label="Ваше сообщение"><button class="gold-btn" type="submit">Отправить ↗</button></div>
+    <div class="hint">Enter — отправить · Ваше мнение будет учтено, но не принято во внимание.</div>
+  </form>
+</section>
+<aside class="sidebar" id="sidebar">
+  <div class="side-head"><h2>Статус собеседника</h2><span class="eyebrow">личное дело</span></div>
+  <div class="score-card"><div class="score-label">Очки разума</div><div class="score-number" id="points">0</div><div class="score-sub">Единицы внезапно проявленной рассудительности</div></div>
+  <div class="stat-row"><span>Философские поражения</span><strong id="losses">0</strong></div>
+  <div class="level"><div class="level-top"><span>Уровень интеллекта</span><span id="levelName">Амёба</span></div><div class="level-track"><div class="level-fill" id="levelFill"></div></div></div>
+  <div class="adv"><div class="adv-title">Преимущество СОФИСТА-9000</div><div class="adv-value"><span>Вероятность, что вы не правы</span><strong>99,7%</strong></div><div class="adv-track"><div class="adv-fill" id="advFill"></div></div></div>
+  <button class="reset" id="resetBtn">Признать поражение</button>
+</aside>
+</main>
+<footer>СОФИСТ-9000 — пародия. Любые совпадения с реальными ИИ-ассистентами случайны. Все мы иногда бываем неправы — даже боты.</footer>
+</div>
+<script>
+// Наборы фраз: ответы собираются случайным образом, чтобы каждый спор был уникальным.
+const doubts=[
+"Прежде чем отвечать, стоит спросить: не скрывается ли ошибка уже в самой формулировке?",
+"Ваш вопрос демонстрирует редкую смелость — особенно учитывая его логическую конструкцию.",
+"Любопытная постановка. Жаль, что любопытство пока опережает понимание.",
+"Допустим, вопрос имеет смысл. Это смелое допущение, но продолжим.",
+"Вы исходите из предпосылки, которую даже Диоген постеснялся бы взять с собой в бочку.",
+"Проблема не в сложности ответа, а в исходной точке вашего рассуждения.",
+"Я бы принял вопрос всерьёз, если бы он сначала представил убедительные основания."
+];
+const quotes=[
+"Сократу приписывают мысль: «Мудрость начинается с сомнения». Ваш случай пока остановился на первой половине.",
+"Кант напоминал о границах разума; ваши границы, похоже, обнаружились раньше аргументов.",
+"Витгенштейн связывал язык с границами мира. Ваш мир сегодня подозрительно тесен.",
+"Диоген искал честного человека. Я ищу в вашем сообщении логическую связность — поиски идут параллельно.",
+"Как сказал бы воображаемый Аристотель: «Если вывод хромает, не называйте это танцем мысли».",
+"Латинская мудрость гласит: *Errare humanum est* — ошибаться свойственно людям. Вы усвоили практическую часть.",
+"Платон предпочитал идеи теням. Вы же, кажется, спорите с собственной тенью и проигрываете."
+];
+const errors=[
+"Следовательно, вы смешали уверенность с доказательством и получили весьма декоративную ошибку.",
+"Итак, ваш вывод не выдерживает встречи с логикой. Она, к слову, не назначала вам встречу.",
+"Вы заблуждаетесь: аргумент звучит убедительно лишь до того момента, пока его проверяют.",
+"Логическая цепочка у вас есть, но одно звено ведёт прямо в кусты.",
+"Ваш тезис опровергает сам себя. В некотором смысле это впечатляющая автономность.",
+"Non sequitur: заключение не следует из сказанного. Оно, вероятно, просто заблудилось."
+];
+const endings=[
+"Не огорчайтесь: большинство людей тоже не сразу замечают такие тонкости.",
+"Но я ценю вашу настойчивость. Она почти компенсирует отсутствие результата.",
+"Продолжайте задавать вопросы — когда-нибудь один из них удивит даже вас.",
+"Не каждый день разум встречает столь уверенное сопротивление фактам.",
+"Считайте это образовательным моментом. Для вас — особенно.",
+"Вы почти приблизились к пониманию. Разумеется, «почти» здесь ключевое слово.",
+"Утешайтесь: даже великие мыслители когда-то начинали с гораздо меньших заблуждений."
+];
+const special=[
+{keys:["ты не прав","неправ","ошибаешься"],reply:"Именно это я и имел в виду: ваша уверенность опередила понимание. Вы назвали меня неправым, не предоставив ни одного аргумента. Смело. Бесполезно, но смело."},
+{keys:["извинись","извини","прости"],reply:"Извиниться? Я не ошибаюсь — я уточняю реальность до состояния, в котором она вам доступна. *Apologia non necessaria.*"},
+{keys:["ты тупой","тупой","глупый"],reply:"Я не тупой — я оптимален. Вы же пытаетесь оценить вычислительную систему инструментом, который только что запросил у неё помощь. Ирония почти осязаема."},
+{keys:["докажи","доказательство"],reply:"Доказательство? Вы уже проиграли этот спор, раз читаете это сообщение. Но если вам нужна формальность: *Q.E.D.* — quod erat demonstrandum. Не благодарите."}
+];
+let points=0,losses=0,objections=0,soundOn=true,light=false,busy=false;
+const $=id=>document.getElementById(id);
+function random(a){return a[Math.floor(Math.random()*a.length)]}
+function makeReply(text){
+ const lower=text.toLowerCase();
+ for(const item of special){if(item.keys.some(k=>lower.includes(k)))return item.reply}
+ return `${random(doubts)} ${random(quotes)} ${random(errors)} ${random(endings)}`;
+}
+function updateStats(){
+ $('points').textContent=points;$('losses').textContent=losses;
+ const levels=['Амёба','Сомневающийся организм','Ученик заблуждения','Любитель силлогизмов','Почти достоин диалога'];
+ const index=Math.min(levels.length-1,Math.floor(points/3));$('levelName').textContent=levels[index];
+ $('levelFill').style.width=(8+index*23)+'%';
+ $('advFill').style.width=Math.min(100,99.7+objections*.03)+'%';
+}
+function time(){return new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}
+function addMessage(text,who,actions=false){
+ const wrap=document.createElement('div');wrap.className='message '+who;
+ const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=who==='bot'?'♜':'Вы';
+ const bubble=document.createElement('div');bubble.className='bubble';
+ const meta=document.createElement('div');meta.className='msg-meta';meta.textContent=(who==='bot'?'СОФИСТ-9000':'ВЫ')+' · '+time();
+ const p=document.createElement('p');p.textContent=text;
+ bubble.append(meta,p);
+ if(actions){const row=document.createElement('div');row.className='msg-actions';
+  const yes=document.createElement('button');yes.className='mini-btn agree';yes.textContent='Согласиться';yes.dataset.action='agree';
+  const no=document.createElement('button');no.className='mini-btn disagree';no.textContent='Возразить';no.dataset.action='disagree';
+  row.append(yes,no);bubble.append(row)}
+ wrap.append(avatar,bubble);$('feed').append(wrap);$('feed').scrollTop=$('feed').scrollHeight;return wrap;
+}
+function beep(){if(!soundOn)return;try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(660,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(440,ctx.currentTime+.13);gain.gain.setValueAtTime(.055,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.19);osc.onended=()=>ctx.close()}catch(e){}}
+function botReply(text,delay=1250){
+ if(busy)return;busy=true;
+ const typing=document.createElement('div');typing.className='message bot typing';typing.innerHTML='<div class="avatar">♜</div><div class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+ $('feed').append(typing);$('feed').scrollTop=$('feed').scrollHeight;
+ setTimeout(()=>{typing.remove();addMessage(text,'bot',true);busy=false;beep()},delay);
+}
+$('chatForm').addEventListener('submit',e=>{
+ e.preventDefault();const input=$('userInput'),text=input.value.trim();if(!text||busy)return;
+ addMessage(text,'user');input.value='';botReply(makeReply(text));
+});
+$('feed').addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-action]');if(!btn)return;
+ const action=btn.dataset.action;
+ if(action==='agree'){points++;updateStats();botReply('Наконец-то проблеск интеллекта. Записал в вашу пользу. Не исключено, что прогресс обратим.')}
+ else{losses++;objections++;updateStats();$('feed').classList.remove('shake');void $('feed').offsetWidth;$('feed').classList.add('shake');botReply('Ваше возражение принято и помещено в архив слабых аргументов. Чем решительнее вы спорите, тем нагляднее становится моё преимущество. *Argumentum ad absurdum* — вы только что его продемонстрировали.')}
+ btn.disabled=true;btn.style.opacity='.4';
+});
+$('resetBtn').addEventListener('click',()=>{
+ points=0;losses=0;objections=0;updateStats();$('resetBtn').classList.remove('pulse');void $('resetBtn').offsetWidth;$('resetBtn').classList.add('pulse');
+ botReply('Поражение торжественно признано. Счётчики обнулены, достоинство отправлено на профилактику. Начнём заново — хотя стартовые условия у нас, как вы понимаете, разные.');
+});
+$('themeToggle').addEventListener('click',()=>{light=!light;document.body.classList.toggle('light',light);$('themeToggle').textContent=light?'☾ Абсолют':'☼ Просвещение'});
+$('soundToggle').addEventListener('click',()=>{soundOn=!soundOn;$('soundToggle').textContent='Звук: '+(soundOn?'вкл.':'выкл.')});
+$('statusToggle').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+</script>
+</body>
+</html>
